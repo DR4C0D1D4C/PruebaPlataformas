@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -20,8 +19,8 @@ public class PlayerScript : MonoBehaviour
     private SpriteRenderer sr;
 
     private Vector2 movementInput;
-    bool isGrounded;
-    bool hasKey;
+    private bool isGrounded;
+    private bool hasKey;
 
     void Start()
     {
@@ -68,7 +67,7 @@ public class PlayerScript : MonoBehaviour
     {
         RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down);
 
-        if (hit.collider != null && hit.distance < 0.48f && rb.linearVelocityY < 0.01f)
+        if (hit.collider != null && hit.distance < 0.6f && rb.linearVelocityY < 0.01f)
         {
             isGrounded = true;
         }

@@ -10,6 +10,9 @@ public class EnemyScript : MonoBehaviour
     [Header("Movimiento")]
     [SerializeField] private float speed;
 
+    [Header("Referencias")]
+    [SerializeField] private GameObject player;
+
     private SpriteRenderer sr;
     private Vector3 direction;
 
@@ -22,20 +25,23 @@ public class EnemyScript : MonoBehaviour
 
     void FixedUpdate()
     {
-        transform.position += direction * speed * Time.deltaTime;
+        if (player)
+        {
+            transform.position += direction * speed * Time.deltaTime;
 
-        if (transform.position.x > limitRight || transform.position.x < limitLeft)
-        {
-            direction *= -1;
-        }
+            if (transform.position.x > limitRight || transform.position.x < limitLeft)
+            {
+                direction *= -1;
+            }
 
-        if (direction.x < 0f)
-        {
-            sr.flipX = false;
-        }
-        else
-        {
-            sr.flipX = true;
+            if (direction.x < 0f)
+            {
+                sr.flipX = false;
+            }
+            else
+            {
+                sr.flipX = true;
+            }
         }
     }
 }
